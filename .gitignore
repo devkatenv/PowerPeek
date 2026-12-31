@@ -1,0 +1,6 @@
+.DS_Store
+*.app/
+*.o
+*.log
+PowerPeekv4-check*.txt
+.build/

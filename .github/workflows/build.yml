@@ -1,0 +1,22 @@
+name: macOS build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash "./Build PowerPeekv4.command" --native
+  universal:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash "./Build PowerPeekv4.command" --universal
